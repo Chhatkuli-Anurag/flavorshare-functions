@@ -1,0 +1,19 @@
+{
+  "name": "flavorshare-functions",
+  "version": "1.0.0",
+  "description": "FlavorShare Azure Function App - Recipe Multimedia Platform",
+  "scripts": {
+    "start": "func start",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.0.0",
+    "@azure/storage-blob": "^12.17.0",
+    "busboy": "^1.6.0",
+    "multiparty": "^4.2.3",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "azure-functions-core-tools": "^4.x"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cd \"c:\\\\Users\\\\anura\\\\OneDrive\\\\Desktop\\\\flavorshare-functions\"; $job = Start-Job { Set-Location \"c:\\\\Users\\\\anura\\\\OneDrive\\\\Desktop\\\\flavorshare-functions\"; func start 2>&1 }; Start-Sleep -Seconds 10; Receive-Job $job; Stop-Job $job; Remove-Job $job)",
+      "PowerShell(Stop-Process -Name \"func\" -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Name \"node\" -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:7071/api/recipes\" -Method GET -UseBasicParsing; Write-Output \"Status: $\\($r.StatusCode\\)\"; $r.Content } catch { Write-Output \"Error: $\\($_.Exception.Message\\)\"; if \\($_.Exception.Response\\) { $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $reader.ReadToEnd\\(\\) } })",
+      "PowerShell($body = '{\"title\":\"Test Pasta\",\"description\":\"Quick pasta recipe\",\"category\":\"Dinner\",\"author\":\"TestUser\",\"mediaType\":\"image\",\"blobUrl\":\"https://example.com/pasta.jpg\",\"fileName\":\"pasta.jpg\"}'; try { $r = Invoke-WebRequest -Uri \"http://localhost:7071/api/recipes\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing; Write-Output \"Status: $\\($r.StatusCode\\)\"; $r.Content } catch { Write-Output \"Error: $\\($_.Exception.Message\\)\"; if \\($_.Exception.Response\\) { $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $reader.ReadToEnd\\(\\) } })",
+      "PowerShell($id = \"2d982b40-56b8-4222-bc70-aedceee70eed\"; try { $r = Invoke-WebRequest -Uri \"http://localhost:7071/api/recipes/$id\" -Method GET -UseBasicParsing; Write-Output \"Status: $\\($r.StatusCode\\)\"; $r.Content } catch { Write-Output \"Error: $\\($_.Exception.Message\\)\"; if \\($_.Exception.Response\\) { $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $reader.ReadToEnd\\(\\) } })",
+      "PowerShell($id = \"2d982b40-56b8-4222-bc70-aedceee70eed\"; $body = '{\"title\":\"Updated Pasta\",\"description\":\"Even better pasta\",\"category\":\"Italian\",\"author\":\"TestUser\"}'; try { $r = Invoke-WebRequest -Uri \"http://localhost:7071/api/recipes/$id\" -Method PUT -Body $body -ContentType \"application/json\" -UseBasicParsing; Write-Output \"Status: $\\($r.StatusCode\\)\"; $r.Content } catch { Write-Output \"Error: $\\($_.Exception.Message\\)\"; if \\($_.Exception.Response\\) { $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $reader.ReadToEnd\\(\\) } })",
+      "PowerShell($id = \"2d982b40-56b8-4222-bc70-aedceee70eed\"; try { $r = Invoke-WebRequest -Uri \"http://localhost:7071/api/recipes/$id\" -Method DELETE -UseBasicParsing; Write-Output \"Status: $\\($r.StatusCode\\)\"; $r.Content } catch { Write-Output \"Error: $\\($_.Exception.Message\\)\"; if \\($_.Exception.Response\\) { $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); $reader.ReadToEnd\\(\\) } })",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:7071/api/recipes/2d982b40-56b8-4222-bc70-aedceee70eed\" -Method GET -UseBasicParsing; Write-Output \"Status: $\\($r.StatusCode\\)\"; $r.Content } catch { Write-Output \"Error: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(az account show 2>&1)",
+      "PowerShell(Get-Command func -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-ChildItem \"$env:USERPROFILE\" -Recurse -Filter \"func.exe\" -Depth 5 -ErrorAction SilentlyContinue | Select-Object FullName)",
+      "PowerShell(Get-Item \"C:\\\\Users\\\\anura\\\\OneDrive\\\\Desktop\\\\flavorshare-recipes.zip\" | Select-Object Name, @{N='Size KB';E={[math]::Round\\($_.Length/1KB,1\\)}})",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\anura\\\\OneDrive\\\\Desktop\\\\flavorshare-recipes\\\\assets\")",
+      "PowerShell(Resolve-DnsName \"flavorshare-recipes-ac.azurewebsites.net\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Resolve-DnsName \"flavorshare-recipes-ac.swedencentral-01.azurewebsites.net\" -ErrorAction SilentlyContinue)"
+    ]
+  }
+}
